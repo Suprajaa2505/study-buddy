@@ -1,47 +1,136 @@
-# Study Buddy
+# AI Study Buddy
 
-An AI-powered study assistant that lets you upload a PDF and ask questions about it,
-with conversational memory across the chat session.
+An AI-powered study assistant that allows users to upload PDF documents and ask questions about their content. The application retrieves relevant document sections using keyword-based retrieval and generates contextual responses with Google Gemini while maintaining short-term conversation memory.
+
+---
 
 ## Features
-- Upload any PDF document
-- Text extraction and chunking
-- Keyword-based retrieval to find relevant content
-- Multi-turn conversation memory (remembers last 5 messages)
-- Distinguishes follow-up questions from new unrelated topics
-- Honest fallback when an answer isn't in the document
-- Markdown rendering for code examples in answers
+
+- Upload PDF documents
+- Automatic text extraction and chunking
+- Keyword-based retrieval for relevant document sections
+- Multi-turn conversation memory
+- Follow-up question handling
+- Grounded responses using retrieved document content
+- Markdown rendering for code snippets
+
+---
 
 ## Tech Stack
-- Python, Flask, Flask Blueprints
-- Google Gemini API
+
+### Backend
+
+- Python
+- Flask
+- Flask Blueprints
 - SQLite
 - PyPDF2
-- React, react-markdown
+
+### Frontend
+
+- React.js
+- react-markdown
+
+### AI
+
+- Google Gemini API
+
+---
 
 ## How It Works
-1. User uploads a PDF — text is extracted and split into 500-word chunks
-2. Chunks are stored in SQLite, tied to a unique session id
-3. When a question is asked, the most relevant chunks are retrieved using keyword matching
-4. Last 5 messages of conversation history are included for context
-5. Gemini answers using the retrieved chunk + history, with clear instructions
-   to stay grounded in the document and avoid hallucination
+
+1. Users upload a PDF document.
+2. Text is extracted using PyPDF2.
+3. The document is split into approximately 500-word chunks.
+4. Processed chunks are stored in SQLite with a unique session ID.
+5. When a question is asked, the application retrieves the most relevant chunks using keyword matching.
+6. The previous five chat messages are included for conversational context.
+7. Gemini generates an answer using the retrieved content while remaining grounded in the uploaded document.
+
+---
+
+## Architecture
+
+```
+PDF Upload
+     │
+     ▼
+PyPDF2
+     │
+     ▼
+Text Chunking
+     │
+     ▼
+SQLite Storage
+     │
+     ▼
+Keyword Retrieval
+     │
+     ▼
+Gemini API
+     │
+     ▼
+React Chat Interface
+```
+
+---
+
+## Technical Highlights
+
+- Modular backend using Flask Blueprints
+- PDF processing and document chunking
+- Keyword-based retrieval pipeline
+- Session-based conversation memory
+- Prompt grounding to reduce hallucinations
+- REST API communication between React and Flask
+
+---
+
+## Project Structure
+
+```
+backend/
+frontend/
+README.md
+```
+
+---
 
 ## Setup
 
 ### Backend
+
+```bash
 cd backend
 pip install -r requirements.txt
-Create a .env file with GEMINI_API_KEY=your_key_here
+```
+
+Create a `.env` file
+
+```
+GEMINI_API_KEY=your_api_key
+```
+
+Run the backend
+
+```bash
 python app.py
+```
 
 ### Frontend
+
+```bash
 cd frontend
 npm install
 npm start
+```
 
-## Usage
-1. Start Flask backend on port 5000
-2. Start React frontend on port 3000
-3. Upload a PDF
-4. Ask questions about its content in the chat interface
+---
+
+## Future Improvements
+
+- Embedding-based semantic retrieval
+- Multiple document support
+- User authentication
+- Cloud deployment
+- Streaming AI responses
